@@ -1,6 +1,6 @@
 ---
 name: commit
-description: "Write git commit messages and pull requests in one strict convention: a one-line message (type(scope): message, no body, no footers) and a short typed PR description. Use whenever committing, amending, rewording, writing a commit message, opening a pull request, or writing a PR title or description. Triggers on: commit, commit message, git commit, amend, PR, pull request, PR description, PR title, open a PR."
+description: "Write git commit messages and pull requests in one strict convention: a one-line message (type(scope): message, no body, no footers), and a PR body a reviewer reads once: a typed template, a Checked table, a status line, and collapsed risks and limits. Use whenever committing, amending, rewording, writing a commit message, opening a pull request, or writing a PR title or description. Triggers on: commit, commit message, git commit, amend, PR, pull request, PR description, PR title, open a PR."
 ---
 
 # Commit
@@ -48,7 +48,11 @@ Why exact reuse: `git log --grep 'fix(web)'` finds every web fix only if the sco
 
 Write the title with the commit-message rules above. A one-commit PR takes that commit's message as its title.
 
-For the body, pick the template for the PR type and fill it. Add nothing else. Keep the body under 10 lines and each sentence under 20 words. Why: reviewers read the body once, then move to the diff. Reviewers do not read a longer body. No emoji, no boilerplate checklists, no "This PR…" opener. The reader knows it is a PR.
+The body answers four questions for a reviewer who never read the ticket: why we need this, what it fixes, whether it works, and what happens after the merge. Why: reviewers read the body once, before the diff, and do not read a long one. So the visible part is short: the template for the PR type (under 10 lines), the Checked table, and one status line. Everything else is collapsed. Each sentence under 20 words. No emoji, no boilerplate checklists, no "This PR…" opener. The reader knows it is a PR.
+
+Sources: the diff (it wins), the issue and its comments, the plan, and `gh`. No answer in the sources → ask the user; never invent a symptom.
+
+In the Broken or Why line, say who hits it and how many (a production count with its date) when you know.
 
 **Bug fix**
 
@@ -72,6 +76,48 @@ For the body, pick the template for the PR type and fill it. Add nothing else. K
 **Change:** what is different.
 **Why:** what it improves, with the number when one exists (before → after).
 ```
+
+**After the template**
+
+1. **Screenshots**, when a page changes: a `| Before | After |` table; add dark rows only when colours change.
+2. **Checked table**, at most 5 rows, saying what was proved in user terms:
+
+   ```
+   | Checked | Result |
+   |---|---|
+   | CI on this head | ✅ Passes |
+   | <what a person did, in plain words> | ✅ <what they saw> |
+   | <what nobody ran yet> | ⏳ Not run: <why> |
+   ```
+
+   ✅ only for a run you saw finish on the posted head; CI still running is ⏳. Every ⏳ row says why. Skip the table for a docs or config change with nothing to run.
+3. **One status line**: what makes it live and what a person still has to do. `Live on merge. After the merge: nothing to run.` or `Not live until the follow-up adds the secret.`
+4. **Collapsed sections**, each a `<details>` block, only with content, at most 6 bullets each:
+   - `Risks (N)`: what can go wrong, its worst case with its size, the undo (a revert, a script, or "no undo"). Always present for data, billing, migration or auth changes.
+   - `Known limits (N)`: gaps left on purpose.
+   - `Also fixed (N)`: other bugs fixed on the way, one symptom each, and its tie to the main change (same code, needed by it, found testing it). No tie → say so.
+   - `Production steps`: for a migration, backfill or manual deploy: the size (row count, whether it locks the table), then numbered steps, one action and its expected result each.
+
+   Keep the blank lines, or GitHub does not render it:
+
+   ```
+   <details>
+   <summary>Risks (2)</summary>
+
+   - …
+
+   </details>
+   ```
+
+   Never cut a migration, removed code, risk, limit, unrun check or production step to fit. Merge items, then collapse.
+5. `Closes #…` for every issue the PR fixes. An issue that still needs a review step after the deploy gets `Refs #…`, because `Closes` marks it done on merge.
+
+Rules for the whole body:
+
+- Every other PR, issue, script or job the body names gets its state once: "live since <date>", "merged, not deployed", "open", or "not checked". Never a bare "merged". Look it up with `gh pr list --state all --search <term>`; never infer it.
+- Say what users or data see ("a member can link twice"), never the code step ("the final write skips the re-check"). File paths and code names appear only inside code.
+- After every push, rewrite the whole body against the base branch, never against earlier heads.
+- Over 200 visible words (outside `<details>`) → cut each item to its symptom and size. For a large PR, have a fresh subagent read only the body as a reviewer who never saw the ticket, and fix every question it would still ask.
 
 **Security**
 

@@ -13,7 +13,7 @@ Before the first step, find out which of these are available. Record the result 
 
 | Dependency | How to detect | If missing |
 |---|---|---|
-| Skills in this repo (`prd`, `delegate`, `commit`, `ship`, `where-are-we`, `review-pr`, `triage`, `decomplexify`, `comments`, `what-changed`) | Listed in the available skills | Tell the user to run `npx skills add arsenstorm/skills`. Until then, obey the fallback line that each loop node carries. |
+| Skills in this repo (`prd`, `delegate`, `commit`, `where-are-we`, `review-pr`, `verify-pr`, `linear-issue`, `triage`, `decomplexify`) | Listed in the available skills | Tell the user to run `npx skills add arsenstorm/skills`. Until then, obey the fallback line that each loop node carries. |
 | `simple-english` | Listed in the available skills | Install from https://github.com/AminBlg/SimpleEnglish. Until then: sentences under 20 words, one instruction per sentence, no "should". |
 | `no-ai-slop` | Listed in the available skills | Install from https://github.com/petergyang/no-ai-slop. Until then: no em dashes, no "not X but Y", no summary endings. |
 | `componentize` | Listed in the available skills | Part of a paid subscription at https://ui.sh. Until then, use `decomplexify` for the duplication and skip the component extraction. |
@@ -70,7 +70,7 @@ while work is in progress (dirty tree, unpushed branch, or open PR)?
             │          out-of-scope list. Write them to the store before any code)
             └── No
                 Is it hygiene (comments, complexity, duplication, structure)?
-                ├── Yes → comments → /comments. Nesting, length, duplicated logic → /decomplexify.
+                ├── Yes → comments, nesting, length, duplicated logic → /decomplexify.
                 │         Duplicated UI → componentize. Audit mode first, then fixes after
                 │         the user approves the audit.
                 │         (fallback: list the violations with file and line, and stop)
@@ -93,9 +93,8 @@ Then:
   1. Run the project's checks (lint, typecheck, tests).
   2. /commit. One change per commit.
      (fallback: one line, type(scope): message, imperative, under 72 characters)
-  3. When the batch is done → /ship into a PR. Watch CI to green. Ask before any merge.
+  3. When the batch is done → push and open the PR, then /verify-pr before review. Watch CI to green. Ask before any merge.
      (fallback: push the branch, open the PR, run gh pr checks --watch, report the result)
-  4. If the user asks what changed → /what-changed.
 ```
 
 Why three files and a spec: a spec for a three-line change costs more than the change. A large change with no spec is a design decision the user never saw.
