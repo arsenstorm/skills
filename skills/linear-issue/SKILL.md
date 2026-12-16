@@ -1,6 +1,7 @@
 ---
 name: linear-issue
-description: "Write Linear issues and the hand-off comment that proves a fix is live, the same way every time: the team's own template, a title that is the whole bug, three sentences (symptom, cause at file:line, who it hits with a count), checkbox fixes, a link that opens the broken page, and after the deploy a short comment a reviewer can approve from. Use when a finding (a code read, an error tracker, a customer report, a QA pass) needs to become an issue, or a fixed issue needs its hand-off for review. Triggers on: linear, file this, write the ticket, open an issue, new issue, bug report, hand off, hand-off comment, ready for review, self QA."
+description: >-
+  Write Linear issues the same way every time (the team's template, a title that is the whole bug, symptom, cause at file:line, a count) and the hand-off comment that proves a fix is live. Use for "file this", "write the ticket" or "hand off".
 ---
 
 # Linear issues

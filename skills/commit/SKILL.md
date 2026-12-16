@@ -1,6 +1,7 @@
 ---
 name: commit
-description: "Write git commit messages and pull requests in one strict convention: a one-line message (type(scope): message, no body, no footers), and a PR body a reviewer reads once: a typed template, a Checked table, a status line, and collapsed risks and limits. Use whenever committing, amending, rewording, writing a commit message, opening a pull request, or writing a PR title or description. Triggers on: commit, commit message, git commit, amend, PR, pull request, PR description, PR title, open a PR."
+description: >-
+  Write commit messages (one line, type(scope): message, no body) and PR titles and bodies (typed template, Checked table, status line, collapsed risks). Use whenever committing, amending, or opening or editing a pull request.
 ---
 
 # Commit

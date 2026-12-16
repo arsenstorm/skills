@@ -1,6 +1,7 @@
 ---
 name: arsenstorm
-description: "Work the way Arsen Shkrumelyak works: orient from evidence before any work, turn a new feature into a written PRD, fix the root cause in the smallest diff, commit one change at a time, ship through a PR with a watched CI run, and keep decisions and state in a store that outlives the chat. Routes to the other skills in this repo and names the external skills and tools it depends on, with a fallback for each one that is not installed. Use when the user says arsenstorm, /arsenstorm, work like me, work like Arsen, or wants the full shipping loop applied to a task."
+description: >-
+  Work the way Arsen does: orient from evidence, write a PRD for new features, fix the root cause in the smallest diff, commit one change at a time, ship through a PR with watched CI, and keep state outside the chat. Use for arsenstorm, "work like me", or the full shipping loop.
 ---
 
 # arsenstorm
@@ -43,6 +44,33 @@ Is the Solo MCP available?
 ```
 
 Never keep state only in chat. Why: the user returns after a compact or a day away, and `where-are-we` rebuilds state from sources it can read. Chat is not one of them.
+
+## Which skill owns the job
+
+Several installed skills can claim the same request. Use the first skill in the row that is listed in the available skills. If none is, do the job without a skill and say so in one line. Why: two skills answering one request give two different answers, and the agent picks one at random.
+
+| Job | Owner, in order |
+|---|---|
+| Review someone else's PR, as reviewer of record | `review-pr` |
+| Check your own or an agent's PR before review | `verify-pr` |
+| Review a UI code diff | `emil-ui-code-review` |
+| Check the running page or flow | `dh-ui-review` |
+| Check the whole app before a launch | `emil-prep-for-prod` |
+| Accessibility audit or fix (keyboard, ARIA, WCAG) | `jk-better-accessibility`, then `emil-touch-and-accessibility` |
+| Touch and phone behaviour | `emil-mobile-native`, then `emil-touch-and-accessibility` |
+| Decide or build motion | `emil-animations`; CSS only `css-animations`; Motion for React `motion-react`; gestures `gesture-ui` |
+| Motion feels off and nobody knows why | `debug-animation` |
+| Dropped frames | `animation-performance` |
+| Reduced motion | `animation-accessibility` |
+| Animation breaks when interrupted | `emil-interrupt-ui` |
+| Delays, thresholds and timers between input and response | `emil-interaction-details` |
+| Interface copy (labels, errors, empty states) | `jk-better-writing` |
+| Prose that reads as AI-written | `no-ai-slop`, then `emil-unslop-writing` |
+| Technical docs | `simple-english` |
+| Complexity and comments | `decomplexify` |
+| Code that reads as AI-written | `emil-unslop-code`, then `decomplexify` |
+| Several design options to pick from | `ideas` |
+| Design system work | `dh-design-system-boss` routes it; token report `dh-token-mapping`; component docs `emil-design-system-docs` |
 
 ## The loop
 

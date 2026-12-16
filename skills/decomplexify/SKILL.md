@@ -1,6 +1,7 @@
 ---
 name: decomplexify
-description: "Reduce the cognitive complexity of code in any language and make it easier to maintain. Audit functions against numeric limits (nesting depth, length, parameters, boolean operators, duplication), then refactor in a fixed order: delete, flatten, name, extract, split. Decide for each code comment whether to add, keep, or delete it: a comment states a why the code cannot state; narration and commented-out code are deleted. Use when the user wants code simplified, refactored for readability, audited for complexity or comments, or untangled, and while writing or editing code. Triggers on: decomplexify, cognitive complexity, complexity, simplify code, refactor, readability, maintainability, deeply nested, nesting, spaghetti code, long function, god function, clean up code, code smell, hard to read, hard to maintain, comments, code comments, comment this, too many comments, over-commented, commented-out code, TODO, FIXME, eslint-disable, biome-ignore, noqa, type: ignore."
+description: >-
+  Cut the cognitive complexity of code in any language against numeric limits (nesting, length, parameters, duplication), and decide for each comment whether to keep it. Use when code is hard to read, deeply nested or over-commented, when refactoring for readability, and while writing code.
 ---
 
 # Decomplexify

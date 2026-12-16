@@ -1,6 +1,7 @@
 ---
 name: verify-pr
-description: "Re-verify a pull request independently of the agent that wrote it, before anyone reviews it: treat the author's checks as claims, then redo them from the plan with fresh eyes in narrow passes (a reviewer that rereads the diff against the plan and greps its 'not touched' claims, a runner that re-runs the test rows from scratch, a browser checker that performs and measures the UI rows, and a UI reviewer when the page changes). Findings are file:line plus a failure scenario; the result is one verdict table. Use when the user says verify this PR, verify-pr, re-check the PR, prove it works, or an agent-written PR needs a second pass before review. Triggers on: verify, verify PR, re-verify, double-check the PR, independent check, prove it works, before review."
+description: >-
+  Re-verify a PR independently of the agent that wrote it, before review: blank the author's results, redo the checks in narrow passes (diff vs plan, tests, measured browser rows, UI) and return one verdict table. Use for "verify this PR" or "prove it works".
 ---
 
 # Verify a PR

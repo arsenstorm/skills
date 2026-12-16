@@ -1,6 +1,7 @@
 ---
 name: review-pr
-description: "Review a pull request as the reviewer of record: draft a verdict (approve, comment, or request changes) with the fewest comments that justify it, show the draft, and post only when the user approves. Only blocking faults and real questions become comments — the skill drops style and preference notes. Use when the user wants a PR reviewed, approved, rejected, or commented on. Triggers on: review this PR, review pr, approve the pr, request changes, reject the pr, leave review comments, pr review, review #."
+description: >-
+  Review a pull request as the reviewer of record: draft a verdict (approve, comment or request changes) with only blocking faults and real questions, and post only when the user approves. Use when asked to review, approve or comment on a PR. To check your own PR's claims, use verify-pr.
 ---
 
 # Review PR

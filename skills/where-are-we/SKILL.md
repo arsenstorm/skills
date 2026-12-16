@@ -1,6 +1,7 @@
 ---
 name: where-are-we
-description: "Rebuild the state of a project from evidence — working tree, branches, PRs, CI, tasks, deploys — and report what is done, what is in flight, and one next action. Use at session start, after a compact, or on any status question. Triggers on: where are we, where were we, status, project status, what's next, whats next, what's left, continue from where you left off, catch me up, current state, review where we're at."
+description: >-
+  Rebuild a project's state from evidence (working tree, branches, PRs, CI, tasks, deploys) and report what's done, what's in flight, and one next action. Use at session start, after a compact, or for "where are we", "what's next" or "catch me up".
 ---
 
 # Where Are We
