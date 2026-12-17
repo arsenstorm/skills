@@ -86,12 +86,10 @@ In the Broken or Why line, say who hits it and how many (a production count with
    ```
    | Checked | Result |
    |---|---|
-   | CI on this head | ✅ Passes |
-   | <what a person did, in plain words> | ✅ <what they saw> |
-   | <what nobody ran yet> | ⏳ Not run: <why> |
+   | <what a person or a test did, in plain words> | ✅ <what they saw> |
    ```
 
-   ✅ only for a run you saw finish on the posted head; CI still running is ⏳. Every ⏳ row says why. Skip the table for a docs or config change with nothing to run.
+   Only checks that ran, ✅ only for a run you saw finish on the posted head. No CI row (the PR page shows CI) and no pending or "Not run" row: put a gap the reviewer must weigh in Known limits. Skip the table for a docs or config change with nothing to run.
 3. **One status line**: what makes it live and what a person still has to do. `Live on merge. After the merge: nothing to run.` or `Not live until the follow-up adds the secret.`
 4. **Collapsed sections**, each a `<details>` block, only with content, at most 6 bullets each:
    - `Risks (N)`: what can go wrong, its worst case with its size, the undo (a revert, a script, or "no undo"). Always present for data, billing, migration or auth changes.
@@ -110,7 +108,7 @@ In the Broken or Why line, say who hits it and how many (a production count with
    </details>
    ```
 
-   Never cut a migration, removed code, risk, limit, unrun check or production step to fit. Merge items, then collapse.
+   Never cut a migration, removed code, risk, limit or production step to fit. Merge items, then collapse.
 5. `Closes #…` for every issue the PR fixes. An issue that still needs a review step after the deploy gets `Refs #…`, because `Closes` marks it done on merge.
 
 Rules for the whole body:
